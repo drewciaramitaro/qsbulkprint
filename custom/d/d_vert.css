@@ -180,7 +180,7 @@ html{
 
 .sign-bottom{
     display: grid;
-    grid-template-columns: 142px 1fr;
+    grid-template-columns: 116px 1fr;
 }
 
 .unit-box{
