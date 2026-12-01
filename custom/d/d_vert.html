@@ -4,9 +4,9 @@
 <head>
     <!-- increment the v= if theres a css change, that way browsers will refresh their cache -->
     <link rel="stylesheet" href="https://use.typekit.net/ryp8bab.css">
-    <link rel="stylesheet" href="../../bulk_shared.css?ch=DPXY0" />
-    <link rel="stylesheet" href="../../bulk_d.css?ch=DPXY0" />
-    <link rel="stylesheet" href="d_vert.css?ch=DPXY0" />
+    <link rel="stylesheet" href="../../bulk_shared.css?ch=3r2c0" />
+    <link rel="stylesheet" href="../../bulk_d.css?ch=3r2c0" />
+    <link rel="stylesheet" href="d_vert.css?ch=3r2c0" />
     <title>Custom Signs - D Size Vertical</title>
     <link rel="icon" type="image/png" href="../../images/icon.png?v=01">
 </head>
@@ -71,21 +71,15 @@
                     <span style="line-height: 35px;font-family: 'trade-gothic-next-condensed';">Item Description</span>
                     <input style="width:100%;height: 20px;"  id="item-desc-input" class="tool-input" autocomplete="off" value="16 oz. • Select Varieties" placeholder="e.g. 12-16 oz. • Select Varieties"/>
                 </div>
-                <div style="display: grid;
-                    grid-template-columns: 96px 1fr;
-                    align-items: center;">
+                <div style="display: none;">
                     <span style="line-height: 35px;font-family: 'trade-gothic-next-condensed';">Sale Date</span>
                     <input style="width:100%;height: 20px;"  id="item-sale-input" class="tool-input" autocomplete="off" placeholder="e.g. ON SALE thru 4/26"/>
                 </div>
-                <div style="display: grid;
-                    grid-template-columns: 198px 1fr;
-                    align-items: center;">
+                <div style="display: none;">
                     <span style="line-height: 35px;font-family: 'trade-gothic-next-condensed';">WHEN YOU BUY text (Under Price)</span>
                     <input style="width: 100%;height: 20px;"  id="item-wyb-input" class="tool-input" autocomplete="off" value="" placeholder="e.g. WHEN YOU BUY 3 OR MORE"/>
                 </div>
-                <div style="display: grid;
-                    grid-template-columns: 261px 1fr;
-                    align-items: center;">
+                <div style="display: none">
                     <span style="line-height: 35px;font-family: 'trade-gothic-next-condensed';">MIX & MATCH / LIMIT text (Under savings box)</span>
                     <input style="width: 100%;height: 20px;"  id="item-mam-input" class="tool-input" autocomplete="off" value="" placeholder="e.g. MIX & MATCH • LIMIT 3 OFFERS PER CUSTOMER"/>
                 </div>
@@ -689,8 +683,8 @@
     </div>
 
 
-    <script src="../../bulk_shared.js?ch=DPXY0"></script>
-    <script src="../../sign_builder.js?ch=DPXY0"></script>
+    <script src="../../bulk_shared.js?ch=3r2c0"></script>
+    <script src="../../sign_builder.js?ch=3r2c0"></script>
     <script>
         
         const print_container = document.getElementById("print-container")
@@ -738,6 +732,7 @@
             sign.setAttribute('s_sale', saledate);
             sign.setAttribute('s_wyb', wyb);
             sign.setAttribute('s_mam', mam);
+            sign.setAttribute('s_isLb', document.querySelector('#per-lb-sel').checked);
             let on_sale = document.querySelector('#on-sale-sel').checked;
             let sign_visible = document.querySelector('#sign-visible-sel').checked;
             sign.setAttribute('s_visible', sign_visible);
@@ -749,6 +744,16 @@
             }
 
             sign.setAttribute('s_onsale', on_sale);
+
+            if(sign.getAttribute('s_isLb') == 'true'){
+                sign.querySelector('.lb').style.display = '';
+                document.querySelector('#unit-type-sel').value = 'POUND';
+                sign.setAttribute('s_u', 'POUND');
+            }
+            else{
+                sign.querySelector('.lb').style.display = 'none';
+            }
+
 
             switch (price_type) {
                 case 'NORMAL':
@@ -870,7 +875,7 @@
             document.querySelector('#price-suggestion').style.display = 'none';
             let suggested_price = '';
 
-            
+
 
             if(price_type == 'NORMAL'){
                 if(sale_price % 0.25 == 0 && sale_price != 1.00){
@@ -1010,6 +1015,7 @@
             document.querySelector('#item-sale-input').value = active_sign.getAttribute('s_sale');
             document.querySelector('#item-wyb-input').value = active_sign.getAttribute('s_wyb');
             document.querySelector('#item-mam-input').value = active_sign.getAttribute('s_mam');
+            document.querySelector('#per-lb-sel').checked = active_sign.getAttribute('s_isLb') === 'true';
 
             document.querySelector('#unit-sizes').value = active_sign.getAttribute('s_us')
             
