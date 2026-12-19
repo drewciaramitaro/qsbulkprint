@@ -18,7 +18,7 @@ html{
     grid-template-areas: 
     "1 2 3"
     "4 5 6";
-    gap:15px;
+    gap:16px 14px;
 }
 
 
@@ -27,10 +27,11 @@ html{
     height: 390px;
     width: 300px;
     display: grid;
-    grid-template-rows: 150px 1fr 18%;
+    grid-template-rows: 163px 1fr 18%;
     padding: 5px;
     color: white;    
     print-color-adjust: exact;
+    --webkit-print-color-adjust: exact;
 }
 
 
@@ -86,7 +87,7 @@ html{
         margin:0;
     }
     @page {
-        margin-left: .7in;
+        margin-left: .74in;
         margin-top:.11in;
         margin-bottom:0in;
         margin-right: .5in;
@@ -101,12 +102,14 @@ html{
 }
 
 .item-name{
+    width: 250px;
     font-family: "trade-gothic-next", sans-serif;
     font-weight: normal;
     font-style: normal;
-    font-size: 40px;
+    font-size: 36px;
     order: 1;
     text-align: center;
+    margin: auto;
 }
 .item-desc, .sale-date{
     font-family: trade-gothic-next;
@@ -129,20 +132,17 @@ html{
 .price-area{
     text-align: center;
     font-family: Rockwell;
-    display:grid;
-    grid-template-rows: 150px 20px;
 }
 
 .price-d-0{
-    font-size: 158px;
-    line-height: 150px;
+    font-size: 140px;
+    line-height: 132px;
     letter-spacing: -10px;
 }
 .price-d-1{
     font-size: 90px;
     vertical-align: top;
     letter-spacing: -5px;
-    
 }
 .price-d-dollar{
     font-size: 80px;
@@ -306,4 +306,9 @@ dialog fieldset{
         outline: 4px #7BBA2F solid;
         outline-offset: 4px;
     }
+
+    .unit-box{
+        background-color: white;
+    }
+
 }
